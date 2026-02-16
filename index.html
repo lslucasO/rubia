@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rúbia Andrade | Psicóloga & Neuropsicóloga em Recife</title>
+    <meta name="description"
+        content="Psicóloga Rúbia Andrade — Ajudo você a ter uma vida mais leve e saudável com suas emoções. Neuropsicóloga, Terapia Cognitivo-Comportamental, Atendimento Online.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-brain">
+                <svg viewBox="0 0 100 100" class="brain-svg">
+                    <path class="brain-path"
+                        d="M50 10 C30 10, 15 25, 15 40 C15 55, 25 65, 35 70 C30 75, 30 85, 40 90 C50 95, 60 90, 65 85 C70 90, 80 88, 85 80 C90 72, 88 60, 80 55 C90 48, 90 30, 75 20 C65 12, 55 10, 50 10Z"
+                        fill="none" stroke="url(#preloaderGrad)" stroke-width="1.5" />
+                    <defs>
+                        <linearGradient id="preloaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#A78BFA" />
+                            <stop offset="50%" stop-color="#EC4899" />
+                            <stop offset="100%" stop-color="#06B6D4" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="preloader-pulse"></div>
+            </div>
+            <p class="preloader-text">Rúbia Andrade</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">Rúbia <span class="logo-accent">Andrade</span></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#sobre" class="nav-link" data-text="Sobre">Sobre</a>
+                <a href="#servicos" class="nav-link" data-text="Serviços">Serviços</a>
+                <a href="#abordagem" class="nav-link" data-text="Abordagem">Abordagem</a>
+                <a href="#online" class="nav-link" data-text="Online">Online</a>
+                <a href="#contato" class="nav-link cta-nav" data-text="Agendar">Agendar</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+            <a href="#sobre" class="mobile-link">Sobre</a>
+            <a href="#servicos" class="mobile-link">Serviços</a>
+            <a href="#abordagem" class="mobile-link">Abordagem</a>
+            <a href="#online" class="mobile-link">Online</a>
+            <a href="#contato" class="mobile-link cta-mobile">Agendar Consulta</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge reveal-up">
+                    <span class="badge-dot"></span>
+                    <span>CRP: 02/27078</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line reveal-up" style="--delay: 0.1s">
+                        <span class="title-small">Psicóloga</span>
+                    </span>
+                    <span class="title-line reveal-up" style="--delay: 0.2s">
+                        <span class="title-name">Rúbia</span>
+                    </span>
+                    <span class="title-line reveal-up" style="--delay: 0.3s">
+                        <span class="title-name title-name-accent">Andrade</span>
+                    </span>
+                </h1>
+                <p class="hero-subtitle reveal-up" style="--delay: 0.5s">
+                    Ajudo você a ter uma vida mais <em>leve</em> e
+                    <em>saudável</em> com suas emoções
+                </p>
+                <div class="hero-tags reveal-up" style="--delay: 0.6s">
+                    <span class="hero-tag">🧠 Neuropsicóloga</span>
+                    <span class="hero-tag">💆‍♀️ TCC</span>
+                    <span class="hero-tag">💻 Online</span>
+                </div>
+                <div class="hero-actions reveal-up" style="--delay: 0.7s">
+                    <a href="#contato" class="btn btn-primary">
+                        <span>Agendar Consulta</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#sobre" class="btn btn-ghost">
+                        <span>Conheça-me</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual reveal-scale" style="--delay: 0.4s">
+                <div class="hero-photo-wrapper">
+                    <div class="photo-ring photo-ring-1"></div>
+                    <div class="photo-ring photo-ring-2"></div>
+                    <div class="photo-ring photo-ring-3"></div>
+                    <div class="hero-photo-frame">
+                        <img src="img/rubia-new-hero.png" alt="Psicóloga Rúbia Andrade" class="hero-photo">
+                    </div>
+
+                    <div class="floating-element fe-1">
+                        <span>💕</span>
+                    </div>
+                    <div class="floating-element fe-2">
+                        <span>🧠</span>
+                    </div>
+                    <div class="floating-element fe-3">
+                        <span>✨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+        <!-- Decorative blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal-up">Quem sou</span>
+                <h2 class="section-title reveal-up" style="--delay: 0.1s">
+                    Conheça a <span class="text-gradient">Rúbia</span>
+                </h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-photo-col reveal-left">
+                    <div class="about-photo-container" id="aboutPhotoTilt">
+                        <div class="about-photo-bg"></div>
+                        <img src="img/rubia-about-smile.png" alt="Rúbia Andrade - Psicóloga" class="about-photo">
+                        <div class="about-photo-badge">
+                            <span class="handwriting">Prazer! 💕</span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="about-text-col">
+                    <div class="about-card reveal-right" style="--delay: 0.1s">
+                        <p class="about-intro">
+                            Sou <strong>Rúbia Andrade</strong>, psicóloga dedicada a criar um ambiente
+                            acolhedor para que você possa <em>florescer emocionalmente</em>.
+                        </p>
+                    </div>
+                    <div class="about-card reveal-right" style="--delay: 0.2s">
+                        <p>
+                            Minha paixão pela psicologia é impulsionada pela crença de que
+                            <strong>cada pessoa possui um potencial único</strong> para crescer e se desenvolver.
+                        </p>
+                    </div>
+                    <div class="about-card reveal-right" style="--delay: 0.3s">
+                        <p>
+                            Atualmente, meu consultório online é um <em>jardim acolhedor</em>, onde
+                            adolescentes, jovens e adultos podem desabrochar para o bem-estar emocional.
+                        </p>
+                    </div>
+                    <div class="about-highlights reveal-right" style="--delay: 0.4s">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🎓</div>
+                            <div>
+                                <strong>Neuropsicóloga</strong>
+                                <span>Especialização em neurociências</span>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🧠</div>
+                            <div>
+                                <strong>TCC</strong>
+                                <span>Terapia Cognitivo-Comportamental</span>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">📍</div>
+                            <div>
+                                <strong>Recife, PE</strong>
+                                <span>Atendimento online para todo Brasil</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative -->
+        <div class="section-decoration about-deco">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="rgba(167,139,250,0.08)"
+                    d="M44.7,-76.4C58.8,-69.2,71.8,-58.8,79.6,-45.4C87.4,-32,90,-15.6,88.5,-0.1C87,15.4,81.4,30,72.3,42.1C63.2,54.2,50.6,63.8,36.8,71.5C23,79.2,7.9,85,-7.5,84.3C-22.9,83.6,-38.6,76.4,-51.7,66.4C-64.8,56.4,-75.3,43.6,-80.7,28.8C-86.1,14,-86.4,-2.8,-82.4,-18.3C-78.4,-33.8,-70.1,-48,-58.1,-56.3C-46.1,-64.6,-30.4,-67,-15.8,-72.1C-1.2,-77.2,12.3,-85,25.6,-83.5C38.9,-82,52.1,-71.2,44.7,-76.4Z"
+                    transform="translate(100 100)" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal-up">Serviços</span>
+                <h2 class="section-title reveal-up" style="--delay: 0.1s">
+                    Como posso <span class="text-gradient">te ajudar</span>
+                </h2>
+                <p class="section-desc reveal-up" style="--delay: 0.2s">
+                    Cada jornada é única. Conheça as formas de cuidar da sua saúde mental.
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal-up" style="--delay: 0s" data-tilt>
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon-wrap">
+                                <div class="service-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                        </path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="service-title">Psicoterapia Individual</h3>
+                            <p class="service-desc">Sessões personalizadas para autoconhecimento, superação de desafios
+                                e bem-estar emocional.</p>
+                            <span class="service-cta">Saiba mais →</span>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Psicoterapia Individual</h3>
+                            <ul>
+                                <li>Sessões de 1 hora</li>
+                                <li>Abordagem personalizada</li>
+                                <li>Frequência semanal</li>
+                                <li>Ambiente seguro e acolhedor</li>
+                                <li>Online ou presencial</li>
+                            </ul>
+                            <a href="#contato" class="btn btn-sm">Agendar →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card reveal-up" style="--delay: 0.1s" data-tilt>
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon-wrap">
+                                <div class="service-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <path d="M12 16v-4M12 8h.01"></path>
+                                        <path d="M8 12a4 4 0 0 1 8 0"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="service-title">Avaliação Neuropsicológica</h3>
+                            <p class="service-desc">Avaliação completa das funções cognitivas: memória, atenção,
+                                linguagem e funções executivas.</p>
+                            <span class="service-cta">Saiba mais →</span>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Avaliação Neuropsicológica</h3>
+                            <ul>
+                                <li>Avaliação cognitiva completa</li>
+                                <li>Testes padronizados</li>
+                                <li>Relatório detalhado</li>
+                                <li>Plano de reabilitação</li>
+                                <li>Acompanhamento pós-avaliação</li>
+                            </ul>
+                            <a href="#contato" class="btn btn-sm">Agendar →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card reveal-up" style="--delay: 0.2s" data-tilt>
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon-wrap">
+                                <div class="service-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="service-title">Terapia para Adolescentes</h3>
+                            <p class="service-desc">Suporte especializado para os desafios únicos da adolescência e
+                                desenvolvimento emocional.</p>
+                            <span class="service-cta">Saiba mais →</span>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Terapia para Adolescentes</h3>
+                            <ul>
+                                <li>Linguagem adaptada</li>
+                                <li>Ansiedade e autoestima</li>
+                                <li>Relações interpessoais</li>
+                                <li>Orientação vocacional</li>
+                                <li>Parceria com a família</li>
+                            </ul>
+                            <a href="#contato" class="btn btn-sm">Agendar →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card service-card-featured reveal-up" style="--delay: 0.3s" data-tilt>
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon-wrap">
+                                <div class="service-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="service-title">Atendimento Online</h3>
+                            <p class="service-desc">Terapia segura e confortável no ambiente que você escolher, com toda
+                                credibilidade.</p>
+                            <span class="service-cta">Saiba mais →</span>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>Atendimento Online</h3>
+                            <ul>
+                                <li>Plataformas seguras</li>
+                                <li>Sigilo garantido</li>
+                                <li>Flexibilidade de horários</li>
+                                <li>De qualquer lugar do Brasil</li>
+                                <li>Mesma qualidade presencial</li>
+                            </ul>
+                            <a href="#contato" class="btn btn-sm">Agendar →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-decoration services-deco">
+            <div class="deco-circle deco-circle-1"></div>
+            <div class="deco-circle deco-circle-2"></div>
+        </div>
+    </section>
+
+    <!-- Approach Section - TCC -->
+    <section class="approach" id="abordagem">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal-up">Abordagem</span>
+                <h2 class="section-title reveal-up" style="--delay: 0.1s">
+                    Terapia <span class="text-gradient">Cognitivo-Comportamental</span>
+                </h2>
+                <p class="section-desc reveal-up" style="--delay: 0.2s">
+                    Uma abordagem científica, focada no presente, orientada para resultados reais na sua vida.
+                </p>
+            </div>
+            <div class="approach-content">
+                <div class="approach-visual reveal-left">
+                    <div class="tcc-diagram">
+                        <div class="tcc-center">
+                            <span>TCC</span>
+                        </div>
+                        <div class="tcc-node tcc-node-1">
+                            <div class="tcc-node-inner">
+                                <span class="tcc-icon">💭</span>
+                                <span class="tcc-label">Pensamentos</span>
+                            </div>
+                            <svg class="tcc-connector" viewBox="0 0 100 100">
+                                <line x1="100" y1="50" x2="0" y2="50" stroke="url(#connGrad)" stroke-width="2"
+                                    stroke-dasharray="4 4" />
+                            </svg>
+                        </div>
+                        <div class="tcc-node tcc-node-2">
+                            <div class="tcc-node-inner">
+                                <span class="tcc-icon">❤️</span>
+                                <span class="tcc-label">Sentimentos</span>
+                            </div>
+                        </div>
+                        <div class="tcc-node tcc-node-3">
+                            <div class="tcc-node-inner">
+                                <span class="tcc-icon">🎯</span>
+                                <span class="tcc-label">Comportamentos</span>
+                            </div>
+                        </div>
+                        <svg class="tcc-connections" viewBox="0 0 300 300">
+                            <defs>
+                                <linearGradient id="connGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#A78BFA" />
+                                    <stop offset="100%" stop-color="#EC4899" />
+                                </linearGradient>
+                            </defs>
+                            <line x1="150" y1="100" x2="60" y2="230" stroke="url(#connGrad)" stroke-width="2"
+                                stroke-dasharray="6 4" opacity="0.5" />
+                            <line x1="150" y1="100" x2="240" y2="230" stroke="url(#connGrad)" stroke-width="2"
+                                stroke-dasharray="6 4" opacity="0.5" />
+                            <line x1="60" y1="230" x2="240" y2="230" stroke="url(#connGrad)" stroke-width="2"
+                                stroke-dasharray="6 4" opacity="0.5" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="approach-steps">
+                    <div class="step reveal-right" style="--delay: 0.1s">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <h3>Identificação de Padrões</h3>
+                            <p>Juntos, identificamos pensamentos e crenças que influenciam suas emoções e comportamentos
+                                no dia a dia.</p>
+                        </div>
+                    </div>
+                    <div class="step reveal-right" style="--delay: 0.2s">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <h3>Reestruturação Cognitiva</h3>
+                            <p>Trabalhamos para transformar padrões de pensamento disfuncionais em perspectivas mais
+                                saudáveis e realistas.</p>
+                        </div>
+                    </div>
+                    <div class="step reveal-right" style="--delay: 0.3s">
+                        <div class="step-number">03</div>
+                        <div class="step-content">
+                            <h3>Estratégias Práticas</h3>
+                            <p>Desenvolvemos técnicas e ferramentas práticas que você pode aplicar no seu cotidiano para
+                                promover mudanças reais.</p>
+                        </div>
+                    </div>
+                    <div class="step reveal-right" style="--delay: 0.4s">
+                        <div class="step-number">04</div>
+                        <div class="step-content">
+                            <h3>Florescimento Emocional</h3>
+                            <p>O resultado é uma vida mais equilibrada, com maior consciência emocional e resiliência
+                                para enfrentar desafios.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Section -->
+    <section class="online" id="online">
+        <div class="container">
+            <div class="online-grid">
+                <div class="online-content">
+                    <span class="section-tag reveal-up">Atendimento Online</span>
+                    <h2 class="section-title reveal-up" style="--delay: 0.1s">
+                        Seu espaço de <span class="text-gradient">cuidado</span>,
+                        <br>onde você estiver
+                    </h2>
+                    <p class="online-desc reveal-up" style="--delay: 0.2s">
+                        Meus atendimentos online são cuidadosamente elaborados para oferecer um
+                        espaço seguro e confortável, onde você pode florescer emocionalmente
+                        no conforto do seu próprio ambiente.
+                    </p>
+                    <div class="online-features">
+                        <div class="online-feature reveal-up" style="--delay: 0.3s">
+                            <div class="of-icon">🔒</div>
+                            <div>
+                                <strong>Plataformas Seguras</strong>
+                                <span>Sigilo total garantido</span>
+                            </div>
+                        </div>
+                        <div class="online-feature reveal-up" style="--delay: 0.35s">
+                            <div class="of-icon">⏰</div>
+                            <div>
+                                <strong>Sessões de 1 Hora</strong>
+                                <span>Tempo adequado para evoluir</span>
+                            </div>
+                        </div>
+                        <div class="online-feature reveal-up" style="--delay: 0.4s">
+                            <div class="of-icon">🌍</div>
+                            <div>
+                                <strong>De Qualquer Lugar</strong>
+                                <span>Atendimento para todo Brasil</span>
+                            </div>
+                        </div>
+                        <div class="online-feature reveal-up" style="--delay: 0.45s">
+                            <div class="of-icon">📋</div>
+                            <div>
+                                <strong>Plano Personalizado</strong>
+                                <span>Cada jornada é única</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="online-visual reveal-scale" style="--delay: 0.2s">
+                    <div class="online-mockup">
+                        <div class="mockup-screen">
+                            <div class="mockup-header">
+                                <div class="mockup-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="mockup-title">Sessão Online</div>
+                            </div>
+                            <div class="mockup-body">
+                                <div class="mockup-avatar">
+                                    <img src="img/rubia-online-tablet.png" alt="Rúbia">
+                                </div>
+                                <div class="mockup-name">Rúbia Andrade</div>
+
+                                <div class="mockup-status">
+                                    <span class="status-dot"></span> Online
+                                </div>
+                                <div class="mockup-wave">
+                                    <div class="wave-bar" style="--h: 60%"></div>
+                                    <div class="wave-bar" style="--h: 80%"></div>
+                                    <div class="wave-bar" style="--h: 45%"></div>
+                                    <div class="wave-bar" style="--h: 90%"></div>
+                                    <div class="wave-bar" style="--h: 55%"></div>
+                                    <div class="wave-bar" style="--h: 75%"></div>
+                                    <div class="wave-bar" style="--h: 40%"></div>
+                                    <div class="wave-bar" style="--h: 85%"></div>
+                                    <div class="wave-bar" style="--h: 50%"></div>
+                                    <div class="wave-bar" style="--h: 70%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mockup-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Podcast Section -->
+    <section class="podcast">
+        <div class="container">
+            <div class="podcast-card reveal-up">
+                <div class="podcast-info">
+                    <span class="podcast-badge">🎙️ Podcast</span>
+                    <h3 class="podcast-title">Café Expresso com Psicologia</h3>
+                    <p class="podcast-desc">
+                        Reflexões para uma vida mais leve e plena.
+                        Semeando reflexões para você florescer.
+                    </p>
+                    <div class="podcast-play">
+                        <div class="play-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </div>
+                        <span>Ouça agora</span>
+                    </div>
+                </div>
+                <div class="podcast-visual">
+                    <div class="podcast-cover-wrapper">
+                        <img src="img/rubia-podcast.png" alt="Podcast Café Expresso" class="podcast-cover-img">
+                        <div class="podcast-cover-overlay">
+                            <span class="podcast-play-icon">▶</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag reveal-up">Depoimentos</span>
+                <h2 class="section-title reveal-up" style="--delay: 0.1s">
+                    O que dizem sobre o <span class="text-gradient">processo terapêutico</span>
+                </h2>
+            </div>
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p>A Rúbia me ajudou a entender meus padrões de pensamento e a construir uma relação mais
+                            saudável comigo mesma. Sou muito grata por cada sessão.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">M</div>
+                            <div>
+                                <strong>Maria S.</strong>
+                                <span>Paciente há 1 ano</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p>O atendimento online funciona perfeitamente. Me sinto acolhida e segura mesmo à distância. A
+                            Rúbia tem um dom incrível de nos fazer refletir.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">A</div>
+                            <div>
+                                <strong>Ana L.</strong>
+                                <span>Atendimento Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p>Minha filha adolescente melhorou muito após iniciar a terapia. A Rúbia tem uma abordagem
+                            incrível com jovens, transmitindo confiança e empatia.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">C</div>
+                            <div>
+                                <strong>Carlos R.</strong>
+                                <span>Pai de paciente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn slider-prev" id="sliderPrev" aria-label="Anterior">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <div class="slider-dots" id="sliderDots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button class="slider-btn slider-next" id="sliderNext" aria-label="Próximo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="contact-inner">
+                <div class="contact-content">
+                    <h2 class="contact-title reveal-up">
+                        Pronta para iniciar sua
+                        <span class="text-gradient">jornada de transformação</span>?
+                    </h2>
+                    <p class="contact-desc reveal-up" style="--delay: 0.1s">
+                        O primeiro passo é o mais importante. Entre em contato e vamos juntas
+                        construir o caminho para seu bem-estar emocional.
+                    </p>
+                    <div class="contact-methods reveal-up" style="--delay: 0.2s">
+                        <a href="https://wa.me/5581920029123" target="_blank" rel="noopener"
+                            class="contact-method whatsapp-method">
+                            <div class="cm-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <span>Resposta rápida</span>
+                            </div>
+                        </a>
+                        <a href="https://instagram.com/psico.rubiaandrade" target="_blank" rel="noopener"
+                            class="contact-method instagram-method">
+                            <div class="cm-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>Instagram</strong>
+                                <span>@psico.rubiaandrade</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-cta-visual reveal-scale" style="--delay: 0.3s">
+                    <div class="cta-card-3d">
+                        <div class="cta-card-face">
+                            <div class="cta-emoji">🌱</div>
+                            <p class="cta-card-text">Sua jornada de<br><strong>autoconhecimento</strong><br>começa aqui
+                            </p>
+                            <a href="https://wa.me/5581920029123" target="_blank" rel="noopener"
+                                class="btn btn-primary btn-lg">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                </svg>
+                                <span>Agendar pelo WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="contact-bg-pattern"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">Rúbia <span class="logo-accent">Andrade</span></span>
+                    <p class="footer-tagline">Psicóloga • Neuropsicóloga • CRP 02/27078</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#sobre">Sobre</a>
+                    <a href="#servicos">Serviços</a>
+                    <a href="#abordagem">Abordagem</a>
+                    <a href="#contato">Contato</a>
+                </div>
+                <div class="footer-social">
+                    <a href="https://instagram.com/psico.rubiaandrade" target="_blank" rel="noopener"
+                        aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/5581920029123" target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Rúbia Andrade — Todos os direitos reservados</p>
+                <p class="footer-note">Site de demonstração</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5581920029123" target="_blank" rel="noopener" class="whatsapp-float" id="whatsappFloat"
+        aria-label="WhatsApp">
+        <div class="whatsapp-pulse"></div>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
